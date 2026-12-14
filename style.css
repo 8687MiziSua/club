@@ -1,0 +1,59 @@
+/* --- 1. FULL-SCREEN BACKGROUND IMAGE --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Prevents scrollbars when pop-ups bounce off edges */
+  background-image: url("./images/ddlc.webp"); /* Replace with your background image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- 2. STATIONARY MIDDLE PICTURE --- */
+#center-picture {
+  max-width: 60%;
+  max-height: 60%;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+#center-picture:active {
+  transform: scale(0.95);
+}
+
+/* --- 3. BOUNCING DUPLICATING POP-UPS --- */
+.bouncing-popup {
+  position: fixed;
+  width: 200px; /* Adjust pop-up size here */
+  height: auto;
+  z-index: 1000; /* Keeps pop-ups floating above the middle picture */
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease;
+}
+
+.bouncing-popup:active {
+  transform: scale(0.92);
+}
+
+.bouncing-popup img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  pointer-events: none; /* Ensures clicks register cleanly on the container */
+}
